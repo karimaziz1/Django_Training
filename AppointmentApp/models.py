@@ -14,16 +14,16 @@ class Appointment(models.Model):
         PENDING="PENDING","en attente "
         CONFIRMED="CONFIRMED","confirme"
         CANCELLED="CANCELLED ","annule"
-    #status=models.CharField(max_length=10,choices=Status.choices,default=Status.PENFING)
+    #status=models.CharField(max_length=10,choices=status.choices,default=status.PENDING)
     status = models.CharField(
     max_length=10,
     choices=status.choices,
     default=status.PENDING
 )
     status=models.CharField(max_length=10,choices=[("PENDING","en attent"),("CONFIRMED","confirme"),("CANNCELLED","annule")])
-    duration_munites=models.PositiveBigIntegerField(default=30)
+    duration_minute=models.PositiveBigIntegerField(default=30)
     created_at =models.DateTimeField(auto_now=True)
-    update_at=models.DateTimeField(auto_now=True)
+    updated_at=models.DateTimeField(auto_now=True)
     appointment_date=models.DateTimeField()
     doctor=models.ForeignKey(Doctor,on_delete=models.CASCADE,related_name='appoitment')
     patient=models.ForeignKey(Patient ,on_delete=models.CASCADE, related_name="appoitment")
@@ -31,7 +31,7 @@ class Appointment(models.Model):
  #seance 3   26/11/2026
 def clean(self):
     modified_date=self._state.adding or (
-        Appoitment.objects.filter(
+        Appointment.objects.filter(
             pk=self.pk , Appoitment_date=self.appointment_date
         ).exists()
     )

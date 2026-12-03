@@ -11,9 +11,9 @@ class Speciality(models.Model):
     created_at =models.DateTimeField(auto_now=True)
     update_at=models.DateTimeField(auto_now=True)
     
-    class meta:
+    class Meta:
         verbose_name="Specialty"
-        verbose_name="Specialites"
+        verbose_name_plural="Specialites"
         def __str__(self):
             return self.name
 class Doctor(User):
@@ -24,7 +24,7 @@ class Doctor(User):
     update_at=models.DateTimeField(auto_now=True)
    # specialtie=models.ManyToManyField("AccountApp.Specialtie")
     specialties=models.ManyToManyField(Speciality , related_name="doctors")
-    class meta:
+    class Meta:
             verbose_name="Doctor"
             verbose_name_plural="Doctors"
 NumberValidator=RegexValidator(
@@ -33,7 +33,7 @@ NumberValidator=RegexValidator(
 )
 
 def validate_birth(v):
-    if v >= timezone.localdate:
+    if v >= timezone.localdate():
         raise ValidationError("date de naissance   n'est aps valide")
 class Patient(User):
     national_id=models.CharField(max_length=8 ,unique=True ,validators=[NumberValidator])
@@ -41,7 +41,7 @@ class Patient(User):
     birth_date=models.DateField(validators=[validate_birth])
     created_at =models.DateTimeField(auto_now=True)
     update_at=models.DateTimeField(auto_now=True)
-    class meta:
+    class Meta:
         
         verbose_name="Patient"
         verbose_name_plural="patients"
