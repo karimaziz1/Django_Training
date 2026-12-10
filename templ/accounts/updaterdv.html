@@ -1,0 +1,9 @@
+<h1>Formulaire de RDV Update {{ object.id }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form }}
+
+    <button type="submit">Save</button>
+</form>
