@@ -1,6 +1,9 @@
 <h1>LOGIN</h1>
-<form method="post" >
+
+<form method="post">
     {% csrf_token %}
-    {{from}}
-<button type="submit">connecte</button>
+
+    {{ form.as_p }}
+
+    <button type="submit">Connecter</button>
 </form>

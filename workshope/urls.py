@@ -16,8 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
+from AccountApp.views_api import SpecialityViewSet
+from rest_framework.routers import DefaultRouter
+
+router=DefaultRouter()
+router.register('specialite', SpecialityViewSet)
 
 urlpatterns = [
+     path('api/', include(router.urls)),
     path('admin/', admin.site.urls),
     path('compte/',include("AccountApp.Urls"))
 ]

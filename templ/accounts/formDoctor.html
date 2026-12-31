@@ -1,0 +1,8 @@
+<h1>formulaire inscription d'un doctor  </h1>
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Connecter</button>
+</form>
