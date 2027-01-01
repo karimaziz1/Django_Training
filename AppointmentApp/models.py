@@ -3,7 +3,7 @@ from AccoutnApp.models import Doctor
 from AccoutnApp.models import Patient
 class Appoitment(models.Modul):
     reason=models.TextField()
-    discription =models.models.FileField(
+    discription =models.FileField(
         blank=True,
         upload_to='prescription/'
         
