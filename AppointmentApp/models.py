@@ -18,7 +18,7 @@ class Appoitment(models.Modul):
     created_at =models.DateTimeField(auto_now=True)
     update_at=models.DateTimeField(auto_now=True)
     appointment_date=models.DateTimeField()
-    doctor=models.models.ForeignKey(Doctor,on_delete=models.CASCADE,related_name='appoitment')
+    doctor=models.ForeignKey(Doctor,on_delete=models.CASCADE,related_name='appoitment')
     patient=models.ForeignKey(Patient ,on_delete=models.CASCAD, related_name="appoitment")
     
 # Create your models here.
